@@ -15,7 +15,7 @@ I considered Docker containers. They are familiar. Unfortunately, they aren't qu
 
 ### Isolation, for real
 
-I guess it's time for a new machine or a full VM. I was dreading a slow launch experience, but was pleasantly surprised to find a quick launch [VM from Docker](https://docs.docker.com/ai/sandboxes/).
+I guess it's time for a new machine or a full VM. I was dreading a slow launch experience, but was pleasantly surprised to find a quick-launching [VM from Docker](https://docs.docker.com/ai/sandboxes/).
 
 It's familiar, and I'm often happy with the defaults. In the end, a few irks sent me looking for alternatives. My thoughts along the way:
 
@@ -34,16 +34,22 @@ This last one was especially fun.
 
 ### Docker sbx, the bad news
 
-Probably the biggest downside is that you are required to log in with a docker account to use it.
+- login required
+- `/remote-control` broken
+- file sync issues
 
-Also, storing the auth tokens outside the container ended up breaking `/remote-control` in Claude Code, because it follows a different, unexpected authentication path. The only way I was able to get remote control working again was to disable the token injection, and allow the container to keep the tokens locally.
+Probably the biggest downside is that you are required to log in with a docker account to use it. It feels icky to have your own machine gated behind a service login.
 
-Finally, I ended up with some inconsistent file issues. I was writing files to the mounted directory on the host and client. The client got an inconsistent view of the file, with a bunch of null bytes at the end, where the host had added some content. It was a drag, but a cool opportunity for Claude to shine. Claude Code debugged and resolved the issue from within the sandbox, plus gave me the preventative fix (turning off the caching) to run on the host side.
+Also, storing the auth tokens outside the container ended up breaking `/remote-control` in Claude Code, because remote control follows a different authentication path that apparently Docker didn't know about. The only way I was able to get remote control working again was to disable the token injection, and allow the container to keep the tokens locally.
+
+Finally, files were not cleanly syncing between the host and client VM. I was writing files to the mounted directory from both sides. The client got an inconsistent view of the file, with a bunch of null bytes at the end, where the host had added some content. It was a drag, but a cool opportunity for Claude to shine. Claude Code debugged and resolved the issue from within the sandbox (flushing the file cache), plus gave me the preventative fix to run on the host side (turning off the caching).
+
+### Docker sbx, the vibe
+
+Docker sandbox helped me feel comfortable running Claude Code on my machine. It let me experience the magic of Claude. It was cool to watch Claude debug the file system caching bug so fast, and fix it on its own. I especially loved having the agent go nuts without blocking on my approvals. For that, I'll always appreciate Docker's help along the way.
 
 ### Final verdict
 
-If the quirks don't bother you, and you like the familiarity of Docker, then I highly recommend it.
+If the "bad news" section doesn't bother you, and you like the familiarity of Docker, then I highly recommend it.
 
-It was good enough for me to feel comfortable running Claude Code on my machine. It let me experience the magic of Claude. It was cool to watch it debug the file system caching bug so fast, and fix it on its own. I especially loved having the agent go nuts without blocking on my approvals. For that, I'll appreciate Docker's help along the way.
-
-Still, I'm going to keep looking. It bothers me to log in to a remote service, just to attach to a VM on my own machine. So I'm researching alternatives. I'll let you know when I find something better.
+I'm going to keep looking. It feels wrong to need to log in to a remote service, just to attach to a VM on my own machine. I'll let you know when I find something better.
