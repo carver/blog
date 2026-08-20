@@ -42,7 +42,7 @@ Probably the biggest downside is that you are required to log in with a docker a
 
 Also, storing the auth tokens outside the container ended up breaking `/remote-control` in Claude Code, because remote control follows a different authentication path that apparently Docker didn't know about. The only way I was able to get remote control working again was to disable the token injection, and allow the container to keep the tokens locally.
 
-Finally, files were not cleanly syncing between the host and client VM. I was writing files to the mounted directory from both sides. The client got an inconsistent view of the file, with a bunch of null bytes at the end, where the host had added some content. It was a drag, but a cool opportunity for Claude to shine. Claude Code debugged and resolved the issue from within the sandbox (flushing the file cache), plus gave me the preventative fix to run on the host side (turning off the caching).
+Finally, files were not cleanly syncing between the host and client VM. I was writing files to the mounted directory from both sides. The VM got an inconsistent view of the file, with a bunch of null bytes at the end, where the host had added some content. It was a drag, but a cool opportunity for Claude to shine. Claude Code debugged and resolved the issue from within the sandbox (flushing the file cache), plus gave me the preventative fix to run on the host side (turning off the caching).
 
 ### Docker sbx, the vibe
 
@@ -52,4 +52,4 @@ Docker sandbox helped me feel comfortable running Claude Code on my machine. It 
 
 If the "bad news" section doesn't bother you, and you like the familiarity of Docker, then I highly recommend it.
 
-I'm going to keep looking. It feels wrong to need to log in to a remote service, just to attach to a VM on my own machine. I'll let you know when I find something better.
+I'm going to keep looking. It's a dealbreaker to force me to log into a remote service, just to attach to a VM on my own machine. I'll let you know when I find something better.
