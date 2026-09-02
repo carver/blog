@@ -1,7 +1,7 @@
 ---
 date: '2026-08-20T15:27:42-07:00'
 draft: false
-title: 'YOLO with Docker Sandbox'
+title: 'Docker Sandbox, Almost Great'
 tags: ['isolation', 'claude-code']
 ---
 
